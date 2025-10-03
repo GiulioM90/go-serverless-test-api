@@ -1,0 +1,23 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: giuliom
+service: serverless-go
+useDotenv: true
+provider:
+  name: aws
+  runtime: provided.al2023 # Use Linux Amazon Runtime 2023
+  region: us-east-1
+  stage: ${opt:stage}
+
+functions:
+  api:
+    memorySize: 128
+    timeout: 10
+    handler: bin/main
+    events:
+      - http:
+          path: /ping
+          method: GET
+
+package:
+  patterns:
+    - bin/*
